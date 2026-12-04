@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Brand & Neutral Palette */
+  --color-forest-primary: #123D32;
+  --color-forest-dark: #0B2B23;
+  --color-sage-soft: #B9D2C0;
+  --color-sage-light: #E8EFE9;
+  --color-ivory: #F7F6F2;
+  --color-white: #FFFFFF;
+  --color-text-primary: #1B211E;
+  --color-text-secondary: #626B65;
+  --color-border: #E1E5DF;
+  --color-gold-accent: #B89B68;
+
+  /* Semantic Elevation & Surface Tokens */
+  --surface-page: var(--color-ivory);
+  --surface-card: var(--color-white);
+  --surface-subtle: var(--color-sage-light);
+  --surface-accent-dark: var(--color-forest-primary);
+  --surface-accent-deeper: var(--color-forest-dark);
+
+  /* Motion Curves & Durations */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-micro: 180ms;
+  --duration-hover: 300ms;
+  --duration-card: 520ms;
+  --duration-hero: 800ms;
+
+  /* Typography Scale (Fluid with clamp) */
+  --text-hero: clamp(2.5rem, 2rem + 2.75vw, 5.125rem); /* 40px -> 82px */
+  --text-section: clamp(2rem, 1.65rem + 1.5vw, 3.25rem); /* 32px -> 52px */
+  --text-card: clamp(1.25rem, 1.18rem + 0.3vw, 1.5rem); /* 20px -> 24px */
+  --text-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem); /* 16px -> 18px */
+  --text-support: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem); /* 14px -> 15px */
+  --text-eyebrow: clamp(0.6875rem, 0.67rem + 0.06vw, 0.75rem); /* 11px -> 12px */
+}
+
+@theme inline {
+  --color-forest-primary: var(--color-forest-primary);
+  --color-forest-dark: var(--color-forest-dark);
+  --color-sage-soft: var(--color-sage-soft);
+  --color-sage-light: var(--color-sage-light);
+  --color-ivory: var(--color-ivory);
+  --color-ink-primary: var(--color-text-primary);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-line-subtle: var(--color-border);
+  --color-gold-accent: var(--color-gold-accent);
+
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-ivory);
+  color: var(--color-text-primary);
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-text-primary);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+/* Sticky nav offset so anchor headings are never covered */
+section[id],
+footer[id] {
+  scroll-margin-top: 88px;
+}
+
+/* Accessible keyboard focus indicator */
+:focus-visible {
+  outline: 2px solid var(--color-forest-primary);
+  outline-offset: 3px;
+}
+
+/* Editorial typography utilities */
+.font-heading {
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+.text-hero-fluid {
+  font-size: var(--text-hero);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.text-section-fluid {
+  font-size: var(--text-section);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.text-card-fluid {
+  font-size: var(--text-card);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+.text-body-fluid {
+  font-size: var(--text-body);
+  line-height: 1.68;
+}
+
+.text-support-fluid {
+  font-size: var(--text-support);
+  line-height: 1.6;
+}
+
+.text-eyebrow-fluid {
+  font-size: var(--text-eyebrow);
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+}
+
+/* Subtle dot-grid editorial texture */
+.editorial-grid-bg {
+  background-image: radial-gradient(rgba(18, 61, 50, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Marquee animation for Tools & Platforms */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
