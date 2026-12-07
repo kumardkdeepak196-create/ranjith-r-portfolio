@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { Compass, Layers3 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { RevealAnimation } from "@/components/RevealAnimation";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -20,27 +19,26 @@ export function About() {
               <div className="group relative overflow-hidden rounded-[24px] border border-[#E1E5DF] bg-[#F7F6F2] p-3 shadow-[0_14px_38px_rgba(18,61,50,0.06)]">
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[18px]">
                   <Image
-                    src={portfolioData.person.editorialWorkspaceImage}
-                    alt="Warm minimalist editorial desk with linen notebook and natural daylight"
+                    src={
+                      portfolioData.person.portraitUrl ||
+                      portfolioData.person.editorialWorkspaceImage
+                    }
+                    alt="Portrait of Ranjith R, Digital Marketing and Growth Specialist"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+                    className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#0B2B23]/70 via-transparent to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-[#0B2B23]/75 via-transparent to-transparent"
                   />
 
-                  <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/15 bg-[#0B2B23]/85 p-4 text-white backdrop-blur-md">
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B9D2C0]">
-                        <Compass className="h-3.5 w-3.5 text-[#B89B68]" />
-                        Engineering × Marketing
-                      </span>
-                      <Layers3 className="h-4 w-4 text-[#B89B68]" />
-                    </div>
-                    <p className="mt-1.5 text-[13.5px] leading-snug text-[#E8EFE9]">
-                      B.E. Electronics &amp; Communication + PDDM foundation applied to measurable digital growth.
+                  <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/15 bg-[#0B2B23]/85 px-5 py-4 text-white backdrop-blur-md">
+                    <p className="font-heading text-[18px] font-bold leading-tight text-white">
+                      Ranjith R
+                    </p>
+                    <p className="mt-1 text-[13.5px] font-medium text-[#B9D2C0]">
+                      Digital Marketing and Growth Specialist
                     </p>
                   </div>
                 </div>

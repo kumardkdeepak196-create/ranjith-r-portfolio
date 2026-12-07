@@ -7,8 +7,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowDownToLine,
   ArrowUpRight,
-  BarChart2,
-  Globe2,
   Mail,
 } from "lucide-react";
 import { LinkedInIcon } from "@/components/Icons";
@@ -161,7 +159,7 @@ export function Hero() {
             >
               <div
                 ref={parallaxRef}
-                className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#E8EFE9]"
+                className="relative aspect-[4/4.4] w-full overflow-hidden rounded-2xl bg-[#E8EFE9]"
               >
                 <Image
                   src={
@@ -171,33 +169,25 @@ export function Hero() {
                   }
                   alt={
                     hasPortrait
-                      ? "Portrait of Ranjith R, Digital Marketing & Growth Specialist"
+                      ? "Portrait of Ranjith R, Digital Marketing and Growth Specialist"
                       : "Minimalist editorial strategy workspace with notebook and natural window light"
                   }
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
+                  className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#0B2B23]/75 via-[#0B2B23]/15 to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0B2B23]/75 via-[#0B2B23]/10 to-transparent"
                 />
 
-                {/* Editorial Strategy Overlay Badge (verified credentials only) */}
-                <div className="absolute inset-x-4 bottom-4 rounded-xl border border-white/20 bg-[#0B2B23]/85 p-4 text-white backdrop-blur-md">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B9D2C0]">
-                      <BarChart2 className="h-3.5 w-3.5 text-[#B89B68]" />
-                      <span>Strategy &amp; Growth Focus</span>
-                    </div>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-[#E8EFE9]">
-                      <Globe2 className="h-3 w-3 text-[#B89B68]" />
-                      IN · AU · US
-                    </span>
-                  </div>
-                  <p className="mt-2 font-heading text-[15px] font-semibold leading-snug text-white">
-                    SEO, Google &amp; Meta Ads, E-Commerce &amp; WordPress Builds
+                <div className="absolute inset-x-4 bottom-4 rounded-xl border border-white/20 bg-[#0B2B23]/85 px-4 py-3.5 text-white backdrop-blur-md">
+                  <p className="font-heading text-[18px] font-bold leading-tight text-white">
+                    Ranjith R
+                  </p>
+                  <p className="mt-1 text-[13.5px] font-medium text-[#B9D2C0]">
+                    Digital Marketing and Growth Specialist
                   </p>
                 </div>
               </div>

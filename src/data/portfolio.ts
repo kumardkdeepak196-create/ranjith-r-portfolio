@@ -127,7 +127,7 @@ export const portfolioData = {
     resumeFileName: "Ranjith-R-Resume.pdf",
     // Set portraitUrl to an authentic portrait path when ready (e.g. "/ranjith-portrait.webp").
     // Leave empty to display the editorial growth workspace visual.
-    portraitUrl: "",
+    portraitUrl: "/profile.jpeg",
     editorialWorkspaceImage: "/editorial-workspace.jpg",
   },
   contact: {
